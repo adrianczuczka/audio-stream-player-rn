@@ -7,3 +7,7 @@ android/.gradle/
 android/build/
 ios/build/
 ios/Pods/
+example/android/
+example/ios/
+example/dist/
+example/.expo/

@@ -7,7 +7,7 @@ on:
 
 jobs:
   typescript:
-    name: TypeScript & Unit Tests
+    name: TypeScript, Tests & Web Export
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,3 +19,57 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - name: Typecheck and export example Web bundle
+        working-directory: example
+        run: |
+          npm install
+          npm run typecheck
+          npx expo export --platform web
+
+  android:
+    name: Android Native Compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run build
+      - name: Prebuild and compile Android Kotlin module
+        working-directory: example
+        run: |
+          npm install
+          npx expo prebuild --platform android --no-install
+          ./android/gradlew -p android :audio-stream-player-rn:compileDebugKotlin --no-daemon
+
+  ios:
+    name: iOS Native Compile
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Prebuild, install pods, and compile iOS Swift module
+        working-directory: example
+        run: |
+          npm install
+          npx expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+          xcodebuild \
+            -project Pods/Pods.xcodeproj \
+            -target AudioStreamPlayer \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build

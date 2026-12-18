@@ -144,6 +144,19 @@ await player.dispose(); // releases native resources
 - **Raw PCM only**: Bytes must be interleaved little-endian PCM (`s16le` or `f32le`). MP3, AAC, Opus, and WAV headers cannot be fed directly.
 - **Web autoplay policy**: Browsers block audio until the page has had a user gesture; make the first `play()` call from an input handler. Sample rates of 8000–96000 Hz are guaranteed by the Web Audio spec.
 
+## Example app
+
+The [`example/`](example/) Expo app streams a synthesized jittery TTS-style utterance end-to-end with a live buffer gauge, underrun counter, jitter toggle, volume selector, and audio session switcher:
+
+```sh
+npm run build
+cd example
+npm install
+npx expo start --web   # Web (Web Audio API)
+npx expo run:android   # Android (AudioTrack)
+npx expo run:ios       # iOS (AVAudioEngine)
+```
+
 ## License
 
 [MIT](LICENSE)

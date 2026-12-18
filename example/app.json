@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "audio-stream-player-rn-example",
+    "slug": "audio-stream-player-rn-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.adrianczuczka.audiostreamplayer.example"
+    },
+    "android": {
+      "package": "com.adrianczuczka.audiostreamplayer.example"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "experiments": {
+      "autolinkingModuleResolution": true
+    }
+  }
+}
