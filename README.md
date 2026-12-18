@@ -17,6 +17,14 @@ await player.endOfStream(); // resolves when the last sample has played
 await player.dispose();
 ```
 
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/adrianczuczka/audio-stream-player-rn/main/doc/demo.gif" width="320" alt="Example app streaming a jittery TTS-style byte stream, showing the animated buffer wave gauge and underrun recovery">
+
+*The [example app](#example-app) streaming a jittery TTS-style byte stream with live buffered duration, animated wave gauge, and underrun recovery.*
+
+</div>
+
 Built with the **Expo Modules API** so raw `Uint8Array` PCM chunks cross directly to Kotlin (`ByteArray`) and Swift (`Data`) without base64 encoding. Works in both **Expo** (dev builds / prebuild) and **bare React Native** apps with `expo-modules-core`.
 
 Sibling packages in the same family sharing the same native engines and lifecycle contract:
