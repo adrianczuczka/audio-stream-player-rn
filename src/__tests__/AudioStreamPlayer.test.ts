@@ -24,9 +24,7 @@ class MockBackend implements AudioStreamPlayerBackend {
   readonly calls: RecordedCall[] = [];
   bufferedMicros = 1_500_000;
   playError: Error | null = null;
-  private readonly listeners = new Set<
-    (payload: NativePlayerEventPayload) => void
-  >();
+  private readonly listeners = new Set<(payload: NativePlayerEventPayload) => void>();
 
   emitEvent(payload: NativePlayerEventPayload): void {
     for (const listener of [...this.listeners]) {
@@ -109,9 +107,7 @@ describe('AudioStreamPlayer', () => {
   });
 
   function lastPlayerId(): number {
-    const createCall = [...backend.calls]
-      .reverse()
-      .find((c) => c.method === 'create');
+    const createCall = [...backend.calls].reverse().find((c) => c.method === 'create');
     if (!createCall) throw new Error('No create call recorded');
     return createCall.args[0] as number;
   }
@@ -124,12 +120,7 @@ describe('AudioStreamPlayer', () => {
     });
     expect(backend.calls).toHaveLength(1);
     expect(backend.calls[0].method).toBe('create');
-    expect(backend.calls[0].args.slice(1)).toEqual([
-      44100,
-      2,
-      'f32le',
-      'playback',
-    ]);
+    expect(backend.calls[0].args.slice(1)).toEqual([44100, 2, 'f32le', 'playback']);
     await player.dispose();
   });
 
@@ -161,9 +152,9 @@ describe('AudioStreamPlayer', () => {
   });
 
   it('rejects invalid configurations', async () => {
-    await expect(
-      AudioStreamPlayer.create({ sampleRate: 100 })
-    ).rejects.toThrow(RangeError);
+    await expect(AudioStreamPlayer.create({ sampleRate: 100 })).rejects.toThrow(
+      RangeError
+    );
     await expect(
       AudioStreamPlayer.create({ sampleRate: 24000, channels: 3 })
     ).rejects.toThrow(RangeError);
@@ -209,9 +200,7 @@ describe('AudioStreamPlayer', () => {
     const playerId = lastPlayerId();
     const eos = player.endOfStream();
 
-    await expect(player.feed(new Uint8Array([1, 2]))).rejects.toThrow(
-      /endOfStream/
-    );
+    await expect(player.feed(new Uint8Array([1, 2]))).rejects.toThrow(/endOfStream/);
 
     backend.emitEvent({ playerId, event: 'drained' });
     await eos;
@@ -318,9 +307,7 @@ describe('AudioStreamPlayer', () => {
   it('rejects further use after dispose() and makes second dispose a no-op', async () => {
     const player = await AudioStreamPlayer.create({ sampleRate: 24000 });
     await player.dispose();
-    await expect(player.feed(new Uint8Array([1, 2]))).rejects.toThrow(
-      /disposed/
-    );
+    await expect(player.feed(new Uint8Array([1, 2]))).rejects.toThrow(/disposed/);
     await expect(player.play()).rejects.toThrow(/disposed/);
     await player.dispose(); // idempotent
     expect(backend.calls.filter((c) => c.method === 'dispose')).toHaveLength(1);

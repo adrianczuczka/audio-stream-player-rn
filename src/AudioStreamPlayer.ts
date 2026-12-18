@@ -67,9 +67,7 @@ export class AudioStreamPlayer {
   private readonly aligner: FrameAligner;
   private readonly stateListeners = new Set<(state: PlayerState) => void>();
   private readonly underrunListeners = new Set<() => void>();
-  private readonly errorListeners = new Set<
-    (error: AudioStreamPlayerError) => void
-  >();
+  private readonly errorListeners = new Set<(error: AudioStreamPlayerError) => void>();
 
   private eventSubscription: EventSubscription | null = null;
   private currentState: PlayerState = 'idle';
@@ -102,9 +100,7 @@ export class AudioStreamPlayer {
    * they do not need to match the device's output; resampling is handled
    * natively.
    */
-  static async create(
-    options: AudioStreamPlayerOptions
-  ): Promise<AudioStreamPlayer> {
+  static async create(options: AudioStreamPlayerOptions): Promise<AudioStreamPlayer> {
     const {
       sampleRate,
       channels = 1,
@@ -113,7 +109,9 @@ export class AudioStreamPlayer {
     } = options;
 
     if (!Number.isInteger(sampleRate) || sampleRate < 4000 || sampleRate > 384000) {
-      throw new RangeError(`sampleRate must be an integer in 4000..384000: ${sampleRate}`);
+      throw new RangeError(
+        `sampleRate must be an integer in 4000..384000: ${sampleRate}`
+      );
     }
     if (channels !== 1 && channels !== 2) {
       throw new RangeError(`channels must be 1 or 2: ${channels}`);
@@ -350,9 +348,8 @@ export class AudioStreamPlayer {
   }
 
   private subscribe(): void {
-    this.eventSubscription = this.backend.addListener(
-      'onPlayerEvent',
-      (payload) => this.handlePlatformEvent(payload)
+    this.eventSubscription = this.backend.addListener('onPlayerEvent', (payload) =>
+      this.handlePlatformEvent(payload)
     );
   }
 
@@ -379,10 +376,7 @@ export class AudioStreamPlayer {
         this.completeDrain();
         break;
       case 'error': {
-        const error = new AudioStreamPlayerError(
-          'audio_stream_player',
-          payload.message
-        );
+        const error = new AudioStreamPlayerError('audio_stream_player', payload.message);
         for (const listener of [...this.errorListeners]) {
           listener(error);
         }

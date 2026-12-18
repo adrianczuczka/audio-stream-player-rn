@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-modules-core', () => {
-  class MockNativeModule<TEvents extends Record<string, (...args: never[]) => void>> {
+  class MockNativeModule<_TEvents extends Record<string, (...args: never[]) => void>> {
     private readonly listeners = new Map<string, Set<(...args: unknown[]) => void>>();
 
     addListener(eventName: string, listener: (...args: unknown[]) => void) {

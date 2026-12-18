@@ -36,8 +36,7 @@ export class FrameAligner {
 
     // Copy the remainder so mutating the caller's input buffer later cannot
     // corrupt carried bytes.
-    this.carry =
-      remainder === 0 ? new Uint8Array(0) : combined.slice(alignedLength);
+    this.carry = remainder === 0 ? new Uint8Array(0) : combined.slice(alignedLength);
 
     if (alignedLength === 0) {
       return new Uint8Array(0);
@@ -46,10 +45,7 @@ export class FrameAligner {
     // Pass a compact Uint8Array whose byteOffset is 0 and byteLength equals
     // its backing buffer length, ensuring every JSI TypedArray bridge reads
     // only the aligned slice.
-    if (
-      combined.byteOffset === 0 &&
-      alignedLength === combined.buffer.byteLength
-    ) {
+    if (combined.byteOffset === 0 && alignedLength === combined.buffer.byteLength) {
       return combined;
     }
     return combined.slice(0, alignedLength);

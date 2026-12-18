@@ -64,8 +64,7 @@ function defaultCreateAudioContext(): AudioContextLike {
   return new Ctor();
 }
 
-const IS_LITTLE_ENDIAN =
-  new Uint16Array(new Uint8Array([1, 0]).buffer)[0] === 1;
+const IS_LITTLE_ENDIAN = new Uint16Array(new Uint8Array([1, 0]).buffer)[0] === 1;
 
 /**
  * Streams raw PCM chunks through a Web Audio `AudioContext`.

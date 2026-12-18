@@ -39,8 +39,7 @@ export default function App() {
   const [volume, setVolume] = useState(1.0);
   const [streaming, setStreaming] = useState(false);
   const [simulateJitter, setSimulateJitter] = useState(true);
-  const [audioSession, setAudioSession] =
-    useState<AudioSessionConfig>('playback');
+  const [audioSession, setAudioSession] = useState<AudioSessionConfig>('playback');
   const [log, setLog] = useState<string[]>([]);
 
   const addLog = useCallback((message: string) => {
@@ -273,9 +272,7 @@ export default function App() {
             </View>
 
             <View style={styles.sectionBlock}>
-              <Text style={styles.settingLabel}>
-                Volume: {Math.round(volume * 100)}%
-              </Text>
+              <Text style={styles.settingLabel}>Volume: {Math.round(volume * 100)}%</Text>
               <View style={styles.segmentedRow}>
                 {VOLUME_STEPS.map((step) => {
                   const selected = Math.abs(volume - step) < 0.01;
@@ -346,13 +343,7 @@ export default function App() {
   );
 }
 
-function BufferWave({
-  amplitude,
-  active,
-}: {
-  amplitude: number;
-  active: boolean;
-}) {
+function BufferWave({ amplitude, active }: { amplitude: number; active: boolean }) {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {

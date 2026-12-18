@@ -1,5 +1,9 @@
 # audio-stream-player-rn
 
+[![CI](https://github.com/adrianczuczka/audio-stream-player-rn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianczuczka/audio-stream-player-rn/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![Platforms](https://img.shields.io/badge/Platforms-iOS_%7C_Android_%7C_Web-0d9488)
+
 Low-latency raw PCM streaming audio player for React Native and Expo (iOS, Android, Web).
 Feed audio byte chunks from a TTS or realtime voice API (OpenAI, ElevenLabs, Cartesia, Google, ...) and hear them as they arrive — no files, no URLs, no waiting for the full response.
 
@@ -21,13 +25,14 @@ await player.dispose();
 
 <img src="https://raw.githubusercontent.com/adrianczuczka/audio-stream-player-rn/main/doc/demo.gif" width="320" alt="Example app streaming a jittery TTS-style byte stream, showing the animated buffer wave gauge and underrun recovery">
 
-*The [example app](#example-app) streaming a jittery TTS-style byte stream with live buffered duration, animated wave gauge, and underrun recovery.*
+_The [example app](#example-app) streaming a jittery TTS-style byte stream with live buffered duration, animated wave gauge, and underrun recovery._
 
 </div>
 
 Built with the **Expo Modules API** so raw `Uint8Array` PCM chunks cross directly to Kotlin (`ByteArray`) and Swift (`Data`) without base64 encoding. Works in both **Expo** (dev builds / prebuild) and **bare React Native** apps with `expo-modules-core`.
 
 Sibling packages in the same family sharing the same native engines and lifecycle contract:
+
 - Flutter: [`audio_stream_player`](https://github.com/adrianczuczka/audio_stream_player)
 - Kotlin Multiplatform: [`audio-stream-player-kmp`](https://github.com/adrianczuczka/audio-stream-player-kmp)
 
@@ -41,11 +46,11 @@ Sibling packages in the same family sharing the same native engines and lifecycl
 - **Audio session, focus, interruptions & route changes** — handles iOS `AVAudioSession` (`playback`, `voiceChat`, `manual`), iOS interruptions & AirPods/Bluetooth route changes, and Android `AudioManager` transient audio focus.
 - **Multiple concurrent players** — TTS voice and sound effects side by side.
 
-| Platform | Backend | Minimum |
-| --- | --- | --- |
-| iOS | `AVAudioEngine` + `AVAudioPlayerNode` | iOS 15.1 |
-| Android | `AudioTrack` (`MODE_STREAM`, low-latency) | API 24 (Android 7.0) |
-| Web | Web Audio API (`AudioContext`) | Any modern browser |
+| Platform | Backend                                   | Minimum              |
+| -------- | ----------------------------------------- | -------------------- |
+| iOS      | `AVAudioEngine` + `AVAudioPlayerNode`     | iOS 15.1             |
+| Android  | `AudioTrack` (`MODE_STREAM`, low-latency) | API 24 (Android 7.0) |
+| Web      | Web Audio API (`AudioContext`)            | Any modern browser   |
 
 ## Installation
 
@@ -72,9 +77,9 @@ cd ios && pod install
 
 ```ts
 const player = await AudioStreamPlayer.create({
-  sampleRate: 24000,        // rate of the bytes you feed (4000..384000)
-  channels: 1,              // 1 (mono) or 2 (stereo), interleaved
-  format: 's16le',          // 's16le' or 'f32le'
+  sampleRate: 24000, // rate of the bytes you feed (4000..384000)
+  channels: 1, // 1 (mono) or 2 (stereo), interleaved
+  format: 's16le', // 's16le' or 'f32le'
   audioSession: 'playback', // 'playback' | 'voiceChat' | 'manual'
 });
 ```
@@ -138,8 +143,8 @@ errorSub.remove();
 ### Interrupt & clean up
 
 ```ts
-await player.pause();   // keeps buffered audio; resume with play()
-await player.stop();    // discards buffered audio, resolves endOfStream(), returns to 'idle'
+await player.pause(); // keeps buffered audio; resume with play()
+await player.stop(); // discards buffered audio, resolves endOfStream(), returns to 'idle'
 await player.dispose(); // releases native resources
 ```
 

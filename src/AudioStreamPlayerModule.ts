@@ -28,6 +28,4 @@ declare class AudioStreamPlayerNativeModule
   dispose(playerId: number): Promise<void>;
 }
 
-export default requireNativeModule<AudioStreamPlayerNativeModule>(
-  'AudioStreamPlayer'
-);
+export default requireNativeModule<AudioStreamPlayerNativeModule>('AudioStreamPlayer');

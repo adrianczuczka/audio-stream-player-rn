@@ -95,16 +95,10 @@ export class AudioStreamPlayerWebModule
   private requirePlayer(playerId: number): WebPcmPlayer {
     const player = this.players.get(playerId);
     if (!player) {
-      throw new AudioStreamPlayerError(
-        'not_found',
-        `No player with id ${playerId}`
-      );
+      throw new AudioStreamPlayerError('not_found', `No player with id ${playerId}`);
     }
     return player;
   }
 }
 
-export default registerWebModule(
-  AudioStreamPlayerWebModule,
-  'AudioStreamPlayer'
-);
+export default registerWebModule(AudioStreamPlayerWebModule, 'AudioStreamPlayer');

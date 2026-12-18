@@ -213,10 +213,7 @@ describe('WebPcmPlayer', () => {
     // Chunk finishes without endOfStream -> underrun
     ctx.sources[0].fireEnded();
     expect(player.bufferedDurationMicros()).toBe(0);
-    expect(events).toEqual([
-      { event: 'state', state: 'playing' },
-      { event: 'underrun' },
-    ]);
+    expect(events).toEqual([{ event: 'state', state: 'playing' }, { event: 'underrun' }]);
 
     // Feeding again clears underrun flag; endOfStream drains after chunk finishes
     events.length = 0;
@@ -224,10 +221,7 @@ describe('WebPcmPlayer', () => {
     player.endOfStream();
     expect(events).toEqual([]);
     ctx.sources[1].fireEnded();
-    expect(events).toEqual([
-      { event: 'state', state: 'idle' },
-      { event: 'drained' },
-    ]);
+    expect(events).toEqual([{ event: 'state', state: 'idle' }, { event: 'drained' }]);
 
     // Empty-buffer endOfStream drains immediately
     events.length = 0;
