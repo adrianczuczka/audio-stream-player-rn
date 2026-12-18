@@ -64,10 +64,10 @@
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
-    "expo-modules-core": "^58.2.3",
+    "expo-modules-core": "^59.0.1",
     "prettier": "^3.10.3",
     "publint": "^0.3.25",
-    "typescript": "^5.8.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   }
