@@ -144,7 +144,13 @@ public final class AudioStreamPlayerModule: Module {
   ) throws {
     let isFloat = format == "f32le"
 
-    if let stale = players.removeValue(forKey: playerId) {
+    if playerId == 0 {
+      for stale in players.values {
+        stale.release()
+      }
+      players.removeAll()
+      scheduleIdleCheck()
+    } else if let stale = players.removeValue(forKey: playerId) {
       stale.release()
     }
 

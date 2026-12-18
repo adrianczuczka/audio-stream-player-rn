@@ -129,9 +129,14 @@ class AudioStreamPlayerModule : Module() {
     val isFloat = format == "f32le"
     val managesFocus = audioSession != "manual"
 
-    // Release any stale instance reusing the same id so its AudioTrack and
-    // writer thread never leak.
-    players.remove(playerId)?.player?.release()
+    // Player ids start at 0 in each JS runtime; if the module survived a
+    // reload without OnDestroy, id 0 means a fresh JS runtime: release all
+    // stale players so their AudioTracks and writer threads never leak.
+    if (playerId == 0) {
+      releaseAll()
+    } else {
+      players.remove(playerId)?.player?.release()
+    }
 
     val player = try {
       PcmStreamPlayer(sampleRate, channels, isFloat) { event ->
