@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["AudioStreamPlayerModule"]
+  },
+  "android": {
+    "modules": ["com.adrianczuczka.audiostreamplayer.AudioStreamPlayerModule"]
+  }
+}

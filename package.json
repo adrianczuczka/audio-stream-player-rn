@@ -1,0 +1,56 @@
+{
+  "name": "audio-stream-player-rn",
+  "version": "0.1.0",
+  "description": "Low-latency raw PCM streaming audio player for React Native and Expo (iOS, Android, Web). Feed audio chunks as they arrive from a TTS or realtime voice API.",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "android",
+    "ios",
+    "expo-module.config.json",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-module",
+    "audio",
+    "pcm",
+    "streaming",
+    "tts",
+    "voice",
+    "low-latency",
+    "audio-stream-player"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adrianczuczka/audio-stream-player-rn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adrianczuczka/audio-stream-player-rn/issues"
+  },
+  "author": "Adrian Czuczka",
+  "license": "MIT",
+  "homepage": "https://github.com/adrianczuczka/audio-stream-player-rn#readme",
+  "peerDependencies": {
+    "expo-modules-core": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "expo-modules-core": "^58.2.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
