@@ -1,5 +1,6 @@
 # audio-stream-player-rn
 
+[![npm version](https://img.shields.io/npm/v/audio-stream-player-rn.svg)](https://www.npmjs.com/package/audio-stream-player-rn)
 [![CI](https://github.com/adrianczuczka/audio-stream-player-rn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianczuczka/audio-stream-player-rn/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/Platforms-iOS_%7C_Android_%7C_Web-0d9488)
