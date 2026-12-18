@@ -12,7 +12,16 @@ android {
     versionCode 1
     versionName "0.1.0"
   }
-  lintOptions {
-    abortOnError false
+  lint {
+    abortOnError true
+    checkReleaseBuilds false
+  }
+}
+
+if (findProperty('audioStreamPlayerStrict') == 'true') {
+  tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+      allWarningsAsErrors.set(true)
+    }
   }
 }

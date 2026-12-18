@@ -135,4 +135,45 @@ describe('AudioStreamPlayer + AudioStreamPlayerWebModule end-to-end', () => {
 
     await player.dispose();
   });
+
+  it('handles pause, stop, setVolume, duplicate player ids, and not_found errors', async () => {
+    const ctx = new TestAudioContext();
+    webModule.setAudioContextFactoryForTesting(() => ctx);
+    AudioStreamPlayer.setBackendForTesting(webModule);
+
+    const player = await AudioStreamPlayer.create({ sampleRate: 24000 });
+    await player.play();
+    await player.pause();
+    expect(player.state).toBe('paused');
+
+    await player.setVolume(0.5);
+    expect(ctx.gain.gain.value).toBe(0.5);
+
+    await player.stop();
+    expect(player.state).toBe('idle');
+    await player.dispose();
+
+    // Direct module calls for unknown playerId reject with 'not_found'
+    await expect(webModule.play(99999)).rejects.toMatchObject({
+      code: 'not_found',
+    });
+    // Disposing an unknown playerId is a no-op
+    await webModule.dispose(99999);
+
+    // Reusing an existing playerId releases the prior instance cleanly
+    await webModule.create(777, 24000, 1, 's16le', 'playback');
+    await webModule.create(777, 24000, 1, 's16le', 'playback');
+    await webModule.dispose(777);
+
+    // Context creation failure surfaces as AudioStreamPlayerError
+    webModule.setAudioContextFactoryForTesting(() => {
+      throw new Error('no audio context');
+    });
+    await expect(
+      webModule.create(778, 24000, 1, 's16le', 'playback')
+    ).rejects.toMatchObject({
+      code: 'audio_stream_player',
+      message: 'no audio context',
+    });
+  });
 });

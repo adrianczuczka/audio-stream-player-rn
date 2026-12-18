@@ -7,7 +7,7 @@ on:
 
 jobs:
   checks:
-    name: Lint, Format, Audit, Tests & Web Export
+    name: Lint, Format, Audit, Coverage & Web Export
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -19,7 +19,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run audit
       - run: npm run pack:check
       - name: Audit, typecheck, and export example Web bundle
@@ -31,7 +31,7 @@ jobs:
           npx expo export --platform web
 
   android:
-    name: Android Native Compile
+    name: Android Native Compile & Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -45,15 +45,19 @@ jobs:
           java-version: 17
       - run: npm ci
       - run: npm run build
-      - name: Prebuild and compile Android Kotlin module
+      - name: Prebuild, compile Kotlin (-Werror), and run Android Lint
         working-directory: example
         run: |
           npm install
           npx expo prebuild --platform android --no-install
-          ./android/gradlew -p android :audio-stream-player-rn:compileDebugKotlin --no-daemon
+          ./android/gradlew -p android \
+            -PaudioStreamPlayerStrict=true \
+            :audio-stream-player-rn:compileDebugKotlin \
+            :audio-stream-player-rn:lintDebug \
+            --no-daemon
 
   ios:
-    name: iOS Native Compile
+    name: iOS Native Compile (-Werror)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -63,17 +67,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Prebuild, install pods, and compile iOS Swift module
+      - name: Prebuild, install pods, and compile iOS Swift module with warnings as errors
         working-directory: example
         run: |
           npm install
           npx expo prebuild --platform ios --no-install
           cd ios
           pod install
+          # Build ExpoModulesCore first so warnings-as-errors applies only to our pod.
+          xcodebuild \
+            -project Pods/Pods.xcodeproj \
+            -target ExpoModulesCore \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
           xcodebuild \
             -project Pods/Pods.xcodeproj \
             -target AudioStreamPlayer \
             -sdk iphonesimulator \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
             build
