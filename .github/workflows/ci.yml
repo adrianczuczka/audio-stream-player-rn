@@ -74,19 +74,15 @@ jobs:
           npx expo prebuild --platform ios --no-install
           cd ios
           pod install
-          # Build ExpoModulesCore first so warnings-as-errors applies only to our pod.
-          xcodebuild \
-            -project Pods/Pods.xcodeproj \
-            -target ExpoModulesCore \
-            -sdk iphonesimulator \
-            -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO \
-            build
+          set -o pipefail
           xcodebuild \
             -project Pods/Pods.xcodeproj \
             -target AudioStreamPlayer \
             -sdk iphonesimulator \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
-            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
-            build
+            build | tee xcodebuild.log
+          if grep -E "(PcmStreamPlayer|AudioStreamPlayerModule)\.swift:[0-9]+:[0-9]+: warning:" xcodebuild.log; then
+            echo "Swift compiler warnings found in AudioStreamPlayer sources"
+            exit 1
+          fi
