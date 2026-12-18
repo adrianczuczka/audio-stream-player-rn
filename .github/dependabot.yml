@@ -27,6 +27,10 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # React Native uses 0.x minor versions for breaking releases pinned to the Expo SDK.
+      - dependency-name: "react-native"
+        update-types:
+          - "version-update:semver-minor"
 
   - package-ecosystem: "github-actions"
     directory: "/"

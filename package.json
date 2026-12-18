@@ -1,6 +1,6 @@
 {
   "name": "audio-stream-player-rn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Low-latency raw PCM streaming audio player for React Native and Expo (iOS, Android, Web). Feed audio chunks as they arrive from a TTS or realtime voice API.",
   "type": "commonjs",
   "main": "build/index.js",

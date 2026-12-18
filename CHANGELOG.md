@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed a Kotlin `Object()` deprecation warning under `-Werror` on newer Kotlin / React Native toolchains by switching to `kotlin.Any()`.
+- Added JS-reload leak protection on both Android and iOS: creating `playerId == 0` after a Fast Refresh / JS reload automatically releases any stale native players left over from the previous JS runtime.
+
 ## 0.1.0
 
 Initial React Native / Expo Modules port of `audio_stream_player` (feature parity with Flutter `v1.2.0`):
